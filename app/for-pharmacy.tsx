@@ -12,26 +12,22 @@ const CONTACT_EMAIL = 'azabumin@gmail.com'; // same as app/tokushoho.tsx
 const CONTACT_TEL = '080-3155-5076';
 const MAIL_SUBJECT = encodeURIComponent(`${BRAND}（薬局向け）について`);
 
-// モニター薬局（無料の試験導入）の募集（2026-11-28 追加。同日「検証研究」から名称変更）. Terms confirmed by the owner
-// on 2026-11-23; the form is the owner's Google Form (16 questions). Remove or rewrite this block once the monitor
-// period is over. Keep the wording in sync with the form's description.
-const STUDY_FORM_URL = 'https://forms.gle/AKiL1WFNqMc2YDPt9';
-const STUDY_TERMS: string[] = [
-  '期間：2026年12月14日（月）〜2027年1月31日（日）',
-  '募集：先着5薬局（定員に達したあとは、順番待ちとしてご連絡します）',
-  '費用：モニター期間中はかかりません。期間が終わっても、自動で有料になることはありません。',
-  'お願いしたいこと：週1回の簡単な記録（3分ほど）と、終了時に15分ほどのお話',
-  '途中でやめる場合：モニター期間の途中でも、いつでもやめられます（メールでご連絡いただくだけで大丈夫です）',
+// 12月 無料お試しキャンペーン（2026-11-29、オーナー承認。11-28 のモニター薬局募集（旧条件）から置き換え）.
+// Keep the wording identical to the SNS campaign copy in
+// MY_PROJECT\처방전도우미\薬局在庫照合_提案\SNS宣伝\2026-11-29_12月無料お試しキャンペーン\ and to the Google Form
+// (the owner edits the form by hand). Keep this box until at least 2027-03-31: 2-month monitors and referral
+// extensions (+1 month) run past January. Rewrite or remove it after that.
+const CAMPAIGN_FORM_URL = 'https://forms.gle/AKiL1WFNqMc2YDPt9';
+const CAMPAIGN_TERMS: string[] = [
+  '12月中のお申し込みで、利用開始から30日間無料（A・B・A+B すべての機能）',
+  'モニター薬局（先着10薬局）は2か月無料（使ってみたご感想・評価にご協力いただける薬局様）',
+  'ご紹介特典：紹介した薬局・紹介された薬局のどちらも＋1か月無料',
+  'カード登録なし・自動で課金されることはありません',
 ];
-const STUDY_CHECKS: string[] = [
-  '受付で、どのくらいの時間と手間で使えるか',
-  'AIの読み取り・在庫との照合・翻訳が、現場で使えるか（薬剤師さんが直した点など）',
-  '外国籍の患者さんとのやり取りが、どう変わるか',
-];
-const STUDY_DATA: string[] = [
-  'いただくのは、薬局名・ご担当者の連絡先と、週1回の記録・終了時のお話の内容だけです。アプリの改善とモニター結果のまとめにだけ使い、第三者には提供しません。',
-  '患者さんの個人情報はいただきません。在庫CSVはブラウザの中だけで照合し、サーバーには送りません。',
-  '窓口で撮影した処方箋の画像（プランA）は、薬の読み取りのためだけに使い、保存しません。患者さんから送られてきたデータ（プランB）は、受付画面で「完了」にした時点か7日後に削除されます。',
+const CAMPAIGN_NOTES: string[] = [
+  '※お申し込み順にご案内します。',
+  '※無料期間中の処方箋のAI読み取りは月300枚までです。',
+  '※正式な料金は、決まり次第、事前にお知らせします。',
 ];
 
 type Plan = { heading: string; lead: string; points: string[] };
@@ -124,18 +120,18 @@ export default function ForPharmacyScreen() {
       </View>
 
       <View style={[s.langBlock, st.study]}>
-        <H2>{'モニター薬局を募集しています\n（無料の試験導入）'}</H2>
-        <Text style={s.body}>
-          受付で使う機能を、実際の薬局で無料でお試しいただき、使いやすさや、現場で使えるかどうかを一緒に確かめていただく取り組みです（学術研究ではありません）。
-        </Text>
-        <Bullets items={STUDY_TERMS} />
-        <Text style={s.sectionHeading}>確かめたいこと</Text>
-        <Bullets items={STUDY_CHECKS} />
-        <Text style={s.sectionHeading}>いただく情報・いただかない情報</Text>
-        <Bullets items={STUDY_DATA} />
-        <Link href={STUDY_FORM_URL} target="_blank" rel="noopener noreferrer" style={st.cta}>
-          お申し込みフォームを開く
+        <H2>12月 無料お試しキャンペーン</H2>
+        <Bullets items={CAMPAIGN_TERMS} />
+        <Link href={CAMPAIGN_FORM_URL} target="_blank" rel="noopener noreferrer" style={st.cta}>
+          お申し込みフォーム
         </Link>
+        <View style={st.notes}>
+          {CAMPAIGN_NOTES.map((n) => (
+            <Text key={n} style={s.muted}>
+              {n}
+            </Text>
+          ))}
+        </View>
         <Text style={[s.muted, st.note]}>
           Googleフォームが新しいタブで開きます。フォームには、患者さんの個人情報を入力しないでください。フォームを使わずに、下記のお問い合わせ先へご連絡いただいてもかまいません。
         </Text>
@@ -192,6 +188,7 @@ const st = StyleSheet.create({
   list: { marginTop: SPACING.sm, gap: SPACING.xs },
   item: { paddingLeft: 2 },
   note: { marginTop: SPACING.sm },
+  notes: { marginTop: SPACING.sm, gap: 2 },
   langs: { marginTop: -SPACING.sm, marginBottom: SPACING.lg, paddingHorizontal: SPACING.xs },
   link: { color: COLORS.accent, fontWeight: '600', textDecorationLine: 'underline' },
   footer: { textAlign: 'center', marginBottom: SPACING.xl },
