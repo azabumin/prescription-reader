@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchDrug, needQuantity, type DrugLine } from './match';
+import { matchDrug, needQuantity, shortProductName, type DrugLine } from './match';
 import { buildIndex, type RealData } from './realdata';
 
 // [yjCode, name, ingredient, kind (0 brand / 1 generic / 2 other), status (0 normal ... 4 stopped)]
@@ -12,6 +12,10 @@ const RD: RealData = {
     ['4490026F2075', 'モンテルカスト錠10mg「タカタ」', 'モンテルカストナトリウム', 1, 1],
     ['2329021M1099', 'テプレノンカプセル50mg「サワイ」', 'テプレノン', 1, 4],
     ['1141007F1063', 'カロナール錠200', 'アセトアミノフェン', 2, 0],
+    ['2171022F1010', 'ノルバスク錠5mg', 'アムロジピンベシル酸塩', 0, 0],
+    ['2171022F1029', 'アムロジピン錠5mg「サワイ」', 'アムロジピンベシル酸塩', 1, 0],
+    ['2171022F1037', 'アムロジピン錠5mg「トーワ」', 'アムロジピンベシル酸塩', 1, 3],
+    ['2171022F1045', 'アムロジピン錠5mg「明治」', 'アムロジピンベシル酸塩', 1, 0],
   ],
 };
 const idx = buildIndex(RD);
@@ -73,5 +77,39 @@ describe('matchDrug', () => {
   it('in stock with an unknown quantity needed counts as ok', () => {
     const r = matchDrug(drug('アレグラ錠60mg', { days: null }), idx, [{ name: 'アレグラ錠60mg', qty: 3 }]);
     expect(r).toMatchObject({ verdict: 'ok', need: null, stockQty: 3 });
+  });
+});
+
+describe('supply status of the prescribed product and the other makers', () => {
+  it('separates the prescribed product from the other makers, with the pharmacy stock first', () => {
+    const r = matchDrug(drug('ノルバスク錠5mg', { dosesPerDay: 1 }), idx, [{ name: 'アムロジピン錠5mg「明治」', qty: 50 }]);
+    expect(r.prescribed).toEqual({ name: 'ノルバスク錠5mg', status: 0 });
+    expect(r.others).toEqual([
+      { name: 'アムロジピン錠5mg「明治」', status: 0, inStock: true },
+      { name: 'アムロジピン錠5mg「サワイ」', status: 0, inStock: false },
+      { name: 'アムロジピン錠5mg「トーワ」', status: 3, inStock: false },
+    ]);
+  });
+
+  it('a limited product on the prescription keeps its own status', () => {
+    const r = matchDrug(drug('モンテルカスト錠10mg「タカタ」'), idx, null);
+    expect(r.prescribed).toEqual({ name: 'モンテルカスト錠10mg「タカタ」', status: 1 });
+    expect(r.others).toEqual([{ name: 'モンテルカスト錠10mg「KM」', status: 0, inStock: false }]);
+  });
+
+  it('a generic-name line (【般】) names no product: the whole group is listed', () => {
+    const r = matchDrug(drug('アムロジピン錠5mg', { generic: true }), idx, null);
+    expect(r.prescribed).toBeNull();
+    expect(r.others.map((o) => o.name)).toEqual(['ノルバスク錠5mg', 'アムロジピン錠5mg「サワイ」', 'アムロジピン錠5mg「トーワ」', 'アムロジピン錠5mg「明治」']);
+  });
+
+  it('nothing listed for a drug outside the data', () => {
+    const r = matchDrug(drug('ロキソニンテープ100mg'), idx, null);
+    expect(r).toMatchObject({ prescribed: null, others: [] });
+  });
+
+  it('short names: the maker for a generic, the full name for a brand', () => {
+    expect(shortProductName('アムロジピン錠5mg「サワイ」')).toBe('「サワイ」');
+    expect(shortProductName('ノルバスク錠5mg')).toBe('ノルバスク錠5mg');
   });
 });
