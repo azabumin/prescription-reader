@@ -71,14 +71,14 @@ export function StockCsvPanel({ onChange }: { onChange?: (s: SavedStock | null) 
 
   return (
     <View style={ph.card} {...webData({ noprint: 'true' })}>
-      <Text style={ph.h2}>在庫CSV</Text>
+      <Text style={ph.h2}>在庫CSV（任意）</Text>
       <Text style={ph.small}>CSVはこのブラウザの中だけで読み込みます。インターネットには送りません。</Text>
       {saved ? (
         <Text style={ph.body}>
           {saved.fileName}（{saved.rows.length}品目・{formatJaTime(saved.loadedAt)} 読み込み）
         </Text>
       ) : (
-        <Text style={ph.body}>まだ読み込んでいません。読み込むと、処方の薬と在庫をまとめて照合します。</Text>
+        <Text style={ph.body}>まだ読み込んでいません。読み込まなくても、出荷状況は表示されます。読み込むと、処方の薬と在庫もまとめて照合します。</Text>
       )}
       <View style={ph.row}>
         <TouchableOpacity accessibilityRole="button" style={ph.secondary} onPress={pickFile}>

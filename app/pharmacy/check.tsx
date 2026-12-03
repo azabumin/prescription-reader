@@ -60,7 +60,7 @@ export default function WalkinCheckScreen() {
       });
     loadRealIndex()
       .then(setIndex)
-      .catch(() => setError('照合用のデータを読み込めませんでした。在庫の照合は使えません。'));
+      .catch(() => setError('照合用のデータを読み込めませんでした。出荷状況の表示と在庫の照合は使えません（薬の読み取りは使えます）。'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -216,7 +216,7 @@ export default function WalkinCheckScreen() {
 
       {drugs && (
         <View style={ph.card}>
-          <Text style={ph.h2}>処方の内容と在庫（参考）</Text>
+          <Text style={ph.h2}>処方の内容・出荷状況・在庫（参考）</Text>
           <Text style={ph.small}>AIが画像から読み取った参考情報です。判断は処方箋の原本で確認してください。</Text>
           {drugs.length === 0 && <Text style={ph.body}>薬を読み取れませんでした。原本で確認してください。</Text>}
           {!stock && drugs.length > 0 && <Text style={ph.small}>在庫CSVを読み込むと、在庫数との照合も表示します（受付画面から）。</Text>}

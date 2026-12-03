@@ -101,8 +101,10 @@ export default function PharmacyHomeScreen() {
 
       {plan && hasStockCheck(plan) && (
         <View style={ph.card}>
-          <Text style={ph.h2}>窓口で受けた処方箋の在庫照合</Text>
-          <Text style={ph.small}>処方箋を撮影するか、スキャンした画像を選ぶと、AIが薬の名前を読み取り、在庫CSVと照合します。</Text>
+          <Text style={ph.h2}>窓口で受けた処方箋のチェック</Text>
+          <Text style={ph.small}>
+            処方箋を撮影するか、スキャンした画像を選ぶと、AIが薬の名前を読み取り、処方薬と他メーカー品の出荷状況を表示します。在庫CSVを読み込んでいれば、在庫とも照合します。
+          </Text>
           <TouchableOpacity accessibilityRole="button" style={[ph.primary, { alignSelf: 'flex-start' }]} onPress={() => router.push('/pharmacy/check')}>
             <Text style={ph.primaryText}>窓口の処方箋を照合する</Text>
           </TouchableOpacity>

@@ -89,7 +89,7 @@ export default function PharmacyIntakeScreen() {
     if (showDrugs) {
       loadRealIndex()
         .then(setIndex)
-        .catch(() => setError('照合用のデータを読み込めませんでした。在庫の照合は使えません。'));
+        .catch(() => setError('照合用のデータを読み込めませんでした。出荷状況の表示と在庫の照合は使えません（薬の読み取りは使えます）。'));
     }
     return () => urls.forEach((u) => URL.revokeObjectURL(u));
   }, [load, handle, showDrugs]);
@@ -181,7 +181,7 @@ export default function PharmacyIntakeScreen() {
 
   const drugColumn = (
     <View style={[ph.card, wide && { flex: 1.3 }]}>
-      <Text style={ph.h2}>処方の内容と在庫（参考）</Text>
+      <Text style={ph.h2}>処方の内容・出荷状況・在庫（参考）</Text>
       <Text style={ph.small}>AIが写真から読み取った参考情報です。判断は写真と処方箋の原本で確認してください。</Text>
       {detail.drugsStatus === 'pending' && <Text style={ph.body}>AIが読み取り中です…</Text>}
       {detail.drugsStatus === 'failed' && <Text style={ph.error}>読み取れませんでした。写真で確認してください。</Text>}

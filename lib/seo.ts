@@ -40,7 +40,7 @@ const PAGES: Record<string, Omit<PageSeo, 'description'> & { description?: strin
   '/for-pharmacy': {
     title: `薬局の方へ｜A・B・A+Bプラン｜${BRAND}`,
     description:
-      `${BRAND}の薬局向け機能。A：窓口の処方箋をAIで読み取り、在庫CSVや出荷状況と照合。B：外国籍の患者さんの初回問診を日本語で確認し、返信は11言語に翻訳。A+B：その両方。受付のPC・タブレットのブラウザで使えます。`,
+      `${BRAND}の薬局向け機能。A：窓口の処方箋をAIで読み取り、処方薬と他メーカー品の出荷状況を表示（在庫CSVとの照合も可）。B：外国籍の患者さんの初回問診を日本語で確認し、返信は11言語に翻訳。A+B：その両方。受付のPC・タブレットのブラウザで使えます。`,
     index: true,
   },
   '/privacy': { title: `プライバシーポリシー｜${BRAND}`, description: `${BRAND}のプライバシーポリシーです。`, index: true },
