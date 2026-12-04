@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { matchDrug } from './match';
-import { buildIndex, type RealData } from './realdata';
+import { buildIndex, SUPPLY_LABELS, SUPPLY_PLAIN, type RealData } from './realdata';
+
+describe('supply status wording', () => {
+  it('has a plain-language line for every official status', () => {
+    expect(SUPPLY_PLAIN).toHaveLength(SUPPLY_LABELS.length);
+    expect(SUPPLY_PLAIN.every((s) => s.length > 0)).toBe(true);
+  });
+});
 
 // The shipped data file (public/pharmacy/realdata.json): the demo's own examples must resolve against it.
 const idx = buildIndex(JSON.parse(readFileSync('public/pharmacy/realdata.json', 'utf8')) as RealData);

@@ -60,3 +60,14 @@ export function loadRealIndex(url = '/pharmacy/realdata.json'): Promise<RealInde
 }
 
 export const SUPPLY_LABELS = ['通常出荷', '限定出荷（自社の事情）', '限定出荷（他社品の影響）', '限定出荷（その他）', '供給停止'];
+
+// The same statuses in plain words for reception staff, paraphrasing MHLW's definitions: 通常出荷 = every order is met;
+// 限定出荷 = shipping, but not every order can be met (new customers and larger orders may be refused); 供給停止 =
+// supply stopped. A pharmacist asked for this (2026-12-04); the demo uses the same wording.
+export const SUPPLY_PLAIN = [
+  '注文どおり出荷されている',
+  '出荷はあるが、注文しても数量が限られる',
+  '出荷はあるが、注文しても数量が限られる',
+  '出荷はあるが、注文しても数量が限られる',
+  '出荷が止まっている（注文しても入らない）',
+];
