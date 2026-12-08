@@ -30,7 +30,17 @@ const CAMPAIGN_NOTES: string[] = [
   '※正式な料金は、決まり次第、事前にお知らせします。',
 ];
 
-type Plan = { heading: string; lead: string; points: string[] };
+// note article (2026-12-08) reporting the plain-language supply wording, made from a pharmacist's demo feedback. Her
+// quote and name are approved for that article ONLY — link to it here, never copy her words or name onto this page
+// without asking her again (see SNS投稿_案内ページ文案_デモ改善報告_ja.md in the campaign folder).
+const SUPPLY_WORDING_NOTE_URL = 'https://note.com/rxhelper_jp/n/nbf002e6a351c';
+
+type Plan = {
+  heading: string;
+  lead: string;
+  points: string[];
+  footnote?: { text: string; linkLabel: string; href: `https://${string}` };
+};
 
 const PLANS: Plan[] = [
   {
@@ -39,11 +49,17 @@ const PLANS: Plan[] = [
     points: [
       '窓口で受けた処方箋を、受付のタブレットで撮影するか、スキャナで取り込みます（2枚まで）。',
       'AIが薬の名前を読み取り、薬ごとに、処方薬の出荷状況（通常出荷・限定出荷・供給停止）と、同じ成分・剤形・規格の他メーカー品のうち通常出荷の製品をメーカー名で表示します。',
+      '出荷状況には、「出荷はあるが、注文しても数量が限られる」（限定出荷）のような、ひとことの言い換えを添えます（厚生労働省の定義にもとづく言い換えです）。',
       '出荷状況は厚生労働省の公表データにもとづき、データの日付を画面に表示します（内服薬が対象）。',
       '在庫の照合は任意です。在庫CSV（薬品名と在庫数）を読み込むと、「在庫あり／不足／在庫なし」もあわせて表示します。在庫CSVの更新は手動で、レセコンとの自動連携はありません。',
       'AIで読み取る前に、患者さんに了承を確認する手順があります。',
       '処方箋の画像は、薬の読み取りのためだけに米国のAIサービスに送ります。画像も読み取り結果も保存しません。',
     ],
+    footnote: {
+      text: '出荷状況の言い換えは、デモをご覧いただいた現役の薬剤師の方のご意見をもとに加えました。',
+      linkLabel: 'noteでのご報告を読む',
+      href: SUPPLY_WORDING_NOTE_URL,
+    },
   },
   {
     heading: 'プランB　外国籍の患者さんの初回問診',
@@ -143,6 +159,14 @@ export default function ForPharmacyScreen() {
           <H2>{p.heading}</H2>
           <Text style={s.body}>{p.lead}</Text>
           <Bullets items={p.points} />
+          {p.footnote && (
+            <Text style={[s.muted, st.note]}>
+              {p.footnote.text}
+              <Link href={p.footnote.href} target="_blank" rel="noopener noreferrer" style={st.link}>
+                {p.footnote.linkLabel}
+              </Link>
+            </Text>
+          )}
         </View>
       ))}
       <Text style={[s.muted, st.langs]}>対応言語（11言語）：{LANGS}</Text>
