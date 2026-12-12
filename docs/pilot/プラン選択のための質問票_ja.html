@@ -5,6 +5,7 @@
 <title>処方箋ヘルパー　プラン選択のための質問票</title>
 <!-- お試し先の薬局に、お試し導入のご案内と一緒に送る質問票（手書きでもメール返信でも答えられる形）。
      答えから A / B / AB を決める目安は最後の「プランの選び方の目安」。2026-11-05 からプランは薬局が受付画面で選ぶ（この質問票は参考）。
+     2026-12-12：プランAを出荷状況・他メーカー品が中心の説明に変更（在庫CSVは任意）。12月中の回答をキャンペーンの申し込みとして受けるので、申し込みの種類・ご紹介者の欄を追加。
      PDF は同じフォルダの プラン選択のための質問票_ja.pdf（Chrome で A4 印刷）。 -->
 <style>
   @page { size: A4; margin: 13mm 15mm 12mm 15mm; }
@@ -23,11 +24,11 @@
   .opts span { display: inline-block; margin: 0 5mm 0.6mm 0; }
   .opts.col span { display: block; margin-right: 0; }
   .line { display: inline-block; border-bottom: 1px solid #8FA5A0; min-width: 60mm; height: 5mm; vertical-align: bottom; }
-  .write { margin: 1mm 0 0 9mm; border: 1px solid #8FA5A0; border-radius: 2mm; height: 17mm; }
+  .write { margin: 1mm 0 0 9mm; border: 1px solid #8FA5A0; border-radius: 2mm; height: 14mm; }
   table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 0.8mm 0 2mm; }
-  th, td { border: 1px solid #C9D6D3; padding: 1.8mm 2.5mm; vertical-align: middle; text-align: left; }
+  th, td { border: 1px solid #C9D6D3; padding: 1.4mm 2.5mm; vertical-align: middle; text-align: left; }
   th { background: #EEF5F3; color: #1D4C44; width: 52mm; }
-  td { height: 9mm; }
+  td { height: 8mm; }
   .box { border: 1.5px solid #2C6E63; background: #F7FAF9; border-radius: 3mm; padding: 3mm 4mm; margin: 4mm 0 2mm; break-inside: avoid; }
   .box .lead { font-size: 10.5pt; font-weight: bold; color: #1D4C44; margin-bottom: 1mm; }
   .box ul { margin: 0; padding-left: 5mm; }
@@ -40,9 +41,9 @@
 <body>
 
 <h1>処方箋ヘルパー　プラン選択のための質問票</h1>
-<div class="meta">お試しのプラン（A・B・AB）を決めるための質問です　／　株式会社Priamos</div>
+<div class="meta">お試しのプラン（A・B・AB）を決めるための質問です　／　株式会社Priamos　／　2026年12月</div>
 
-<p>プランは、初めてログインしたときに受付画面で選んでいただきます（あとからいつでも変えられます）。この質問票は、選ぶときの参考と、お試しの準備のためのものです。分かる範囲で、□に✓をつけてお答えください。ご記入後は写真やスキャンでお送りいただくか、メールに番号と答えを書いてご返信ください。</p>
+<p>プランは、初めてログインしたときに受付画面で選んでいただきます（あとからいつでも変えられます）。この質問票は、選ぶときの参考と、お試しの準備のためのものです。分かる範囲で、□に✓をつけてお答えください。ご記入後は写真やスキャンでお送りいただくか、メールに番号と答えを書いてご返信ください。<b>12月中にいただいた質問票は、「12月 無料お試しキャンペーン」のお申し込みとして承ります。</b></p>
 
 <h2>1．業務の様子について</h2>
 
@@ -52,7 +53,7 @@
 <div class="q"><div class="t"><span class="n">Q2</span>そうした患者さんの初回の問診（アレルギー・服用中の薬など）で、困ることはありますか。</div>
   <div class="opts"><span>□ よくある</span><span>□ ときどきある</span><span>□ ほとんどない</span></div></div>
 
-<div class="q"><div class="t"><span class="n">Q3</span>窓口で処方箋を受けたあと、在庫や出荷調整（限定出荷・供給停止など）の確認に手間がかかると感じますか。</div>
+<div class="q"><div class="t"><span class="n">Q3</span>窓口で処方箋を受けたあと、出荷調整（限定出荷など）や他メーカー品の確認に手間がかかると感じますか。</div>
   <div class="opts"><span>□ よく感じる</span><span>□ ときどき感じる</span><span>□ あまり感じない</span></div></div>
 
 <div class="q"><div class="t"><span class="n">Q4</span>1日に受ける処方箋は、おおよそ何枚ですか。</div>
@@ -62,7 +63,7 @@
 
 <div class="q"><div class="t"><span class="n">Q5</span>試してみたい機能に✓をつけてください（いくつでも）。</div>
   <div class="opts col">
-    <span>□ 窓口で受けた処方箋をAIで読み取り、出荷状況と在庫を照合する（プランA）</span>
+    <span>□ 窓口で受けた処方箋をAIで読み取り、処方薬と他メーカー品の出荷状況を確認する（プランA）</span>
     <span>□ 外国籍の患者さんから、来局前に処方箋の写真と初回問診の答えを日本語で受け取る（プランB）</span>
     <span>□ まだ決めていない（運営からの提案を希望する）</span>
   </div></div>
@@ -75,8 +76,9 @@
 <div class="q"><div class="t"><span class="n">Q7</span><span class="for">A・ABをお考えの場合</span>窓口の処方箋は、どの方法で取り込むのが業務に合いそうですか。</div>
   <div class="opts"><span>□ タブレットのカメラで撮影</span><span>□ スキャナで取り込み</span><span>□ 未定</span></div></div>
 
-<div class="q"><div class="t"><span class="n">Q8</span><span class="for">A・ABをお考えの場合</span>お使いの在庫管理のシステムから、在庫をCSVで書き出せますか。</div>
-  <div class="opts"><span>□ できる</span><span>□ できない</span><span>□ 分からない</span>　システム名（分かれば）：<span class="line" style="min-width:45mm"></span></div></div>
+<div class="q"><div class="t"><span class="n">Q8</span><span class="for">A・ABをお考えの場合</span>在庫との照合（任意）も使ってみたいですか。</div>
+  <div class="note" style="margin:0.4mm 0 0 9mm">出荷状況の確認に、在庫のデータは要りません。在庫とも照合する場合は、在庫管理のシステムのCSVを使います。</div>
+  <div class="opts"><span>□ 使わない</span><span>□ 使いたい（CSVを書き出せる）</span><span>□ 使いたい（書き出せるか分からない）</span><span>□ 未定</span></div></div>
 
 <div class="q"><div class="t"><span class="n">Q9</span><span class="for">B・ABをお考えの場合</span>窓口や待合に、患者さん向けのQRコードのチラシを置けますか。</div>
   <div class="opts"><span>□ 置ける</span><span>□ 難しい</span><span>□ 相談したい</span></div></div>
@@ -91,30 +93,32 @@
   <div class="write"></div></div>
 
 <h2>5．お試しの準備</h2>
-<p class="note" style="margin-left:0">アカウントを作るために使います。お試しのほかの目的には使いません。</p>
+<p class="note" style="margin-left:0">アカウントの作成と、お試し・モニターのご連絡のために使います。ほかの目的には使いません。</p>
 <table>
+  <tr><th>お申し込みの種類</th><td>□ 30日間の無料お試し　　□ モニター薬局（先着10薬局・2か月無料）<br><span class="note">モニター薬局：週1回の簡単な記録と、終了時の15分ほどのお話にご協力ください</span></td></tr>
   <tr><th>薬局名</th><td></td></tr>
   <tr><th>所在地（市区町村まで）</th><td></td></tr>
   <tr><th>ご担当の方のお名前</th><td></td></tr>
   <tr><th>ご連絡先（電話・メール）</th><td></td></tr>
   <tr><th>ログインに使うメールアドレス<br><span class="note">薬局で共用できるものが便利です</span></th><td></td></tr>
+  <tr><th>ご紹介者（薬局名・お名前）<br><span class="note">ご紹介で知った場合のみ</span></th><td></td></tr>
 </table>
 
 <div class="q"><div class="t"><span class="n">Q11</span>お試しを始めたい時期</div>
   <div class="opts"><span>□ すぐにでも</span><span>□ <span class="line" style="min-width:12mm"></span> 月ごろ</span><span>□ 相談したい</span></div></div>
 
 <div class="q"><div class="t"><span class="n">Q12</span>そのほか、ご質問やご要望があればお書きください。</div>
-  <div class="write" style="height:24mm"></div></div>
+  <div class="write" style="height:14mm"></div></div>
 
 <div class="box">
   <div class="lead">プランの選び方の目安</div>
   <ul>
-    <li>Q5で「プランA」だけに✓ → <b>プランA</b>　／　「プランB」だけに✓ → <b>プランB</b>　／　両方に✓ → <b>プランAB</b></li>
-    <li>迷われる場合は、Q1〜Q3のお答えをもとに運営からご提案します（「まだ決めていない」に✓の場合も）。<br>
+    <li>Q5で「プランA」だけに✓ → <b>プランA</b>　／　「プランB」だけに✓ → <b>プランB</b>　／　両方 → <b>プランAB</b></li>
+    <li>迷われる場合は、Q1〜Q3のお答えをもとに運営からご提案します（「まだ決めていない」の場合も）。<br>
         例：Q1が「ほとんどない」で、Q3が「よく感じる」 → プランA<br>
         　　Q1が「週に数人」以上で、Q3が「あまり感じない」 → プランB<br>
         　　Q1が「週に数人」以上で、Q3が「よく感じる」 → プランAB</li>
-    <li>Q6で「難しい」の場合や、Q8でCSVを書き出せない場合は、進め方をご相談させてください。</li>
+    <li>Q6で「難しい」の場合は、進め方をご相談させてください。在庫のCSVを書き出せなくても、プランAの出荷状況の確認はお使いいただけます。</li>
     <li>プランは、受付画面の「プランを変更」から、お試しの途中でもいつでも変えられます。</li>
   </ul>
 </div>
