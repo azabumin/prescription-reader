@@ -12,8 +12,9 @@ import { loadRealIndex, type RealIndex } from '../../lib/stock/realdata';
 import { loadStock } from '../../lib/stock/stockStore';
 
 const MAX_PHOTOS = 2;
-// this browser has seen the notice that walk-in images go to the AI (US) and are not kept
-const NOTICE_KEY = 'rxhelper.walkinNotice.v1';
+// this browser has seen the notice that walk-in images go to the AI (US) and are not kept on our server
+// (v2: 2026-12-13, the notice now also says how long Anthropic keeps them)
+const NOTICE_KEY = 'rxhelper.walkinNotice.v2';
 
 function noticeSeen(): boolean {
   try {
@@ -178,7 +179,7 @@ export default function WalkinCheckScreen() {
       <View style={ph.card} {...webData({ noprint: 'true' })}>
         <Text style={ph.h2}>2. AIで読み取る</Text>
         <Text style={ph.small}>
-          画像は薬の読み取りにだけ使い、保存しません（米国のAIサービスに送信します）。読み取り結果は参考です。必ず処方箋の原本で確認してください。
+          画像は、薬の読み取りのためだけに米国のAIサービス（Anthropic社）に送ります。当方のサーバーには、画像も読み取り結果も保存しません。Anthropic社に送られた内容は、AIの学習には使われず、通常30日以内に自動で削除されます。読み取り結果は参考です。必ず処方箋の原本で確認してください。
         </Text>
         {!noticeSeen() && (
           <TouchableOpacity

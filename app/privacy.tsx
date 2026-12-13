@@ -13,11 +13,11 @@ const CONTENT: Record<
 > = {
   ko: {
     title: '개인정보처리방침',
-    updated: '최종 수정일: 2026년 10월',
+    updated: '최종 수정일: 2026년 12월',
     sections: [
       {
         heading: '사진 처리 방식',
-        body: '촬영하거나 선택한 사진은 분석을 위해 서버로 전송되고, Anthropic의 AI 모델로 곧바로 전달됩니다. 사진 자체는 저희 서버에 저장되지 않으며, 분석이 끝나면 남지 않습니다. 다만 이용을 위해서는 로그인이 필요하며, 분석 요청은 로그인하신 계정과 연결되어 처리됩니다.',
+        body: '촬영하거나 선택한 사진은 분석을 위해 서버로 전송되고, Anthropic의 AI 모델로 곧바로 전달됩니다. 사진 자체는 저희 서버에 저장되지 않습니다. Anthropic사로 보낸 사진과 글은 AI 학습에 쓰이지 않으며, 보통 30일 이내에 자동으로 삭제됩니다(이용 정책 위반이 의심되거나 법률상 필요한 경우는 제외). 이용을 위해서는 로그인이 필요하며, 분석 요청은 로그인하신 계정과 연결되어 처리됩니다.',
       },
       {
         heading: '계정 정보',
@@ -55,11 +55,11 @@ const CONTENT: Record<
   },
   ja: {
     title: 'プライバシーポリシー',
-    updated: '最終更新日: 2026年10月',
+    updated: '最終更新日: 2026年12月',
     sections: [
       {
         heading: '写真の取り扱い',
-        body: '撮影または選択した写真は、分析のためサーバーに送信され、そのままAnthropicのAIモデルに渡されます。写真そのものは当方のサーバーには保存されず、分析後に残ることはありません。ただし、ご利用にはログインが必要で、分析リクエストはログイン中のアカウントと紐づけて処理されます。',
+        body: '撮影または選択した写真は、分析のためサーバーに送信され、そのままAnthropicのAIモデルに渡されます。写真そのものは当方のサーバーには保存されません。Anthropic社に送られた写真や文章は、AIの学習には使われず、通常30日以内に自動で削除されます（利用規定への違反が疑われる場合や、法令で必要な場合を除きます）。なお、ご利用にはログインが必要で、分析リクエストはログイン中のアカウントと紐づけて処理されます。',
       },
       {
         heading: 'アカウント情報',
@@ -97,11 +97,11 @@ const CONTENT: Record<
   },
   en: {
     title: 'Privacy Policy',
-    updated: 'Last updated: October 2026',
+    updated: 'Last updated: December 2026',
     sections: [
       {
         heading: 'How Photos Are Handled',
-        body: "Photos you take or choose are sent to our server for analysis and passed directly to Anthropic's AI model. The photo itself is not stored on our server, and nothing remains once analysis is complete. However, using the service requires logging in, and analysis requests are processed as tied to your logged-in account.",
+        body: "Photos you take or choose are sent to our server for analysis and passed directly to Anthropic's AI model. The photo itself is not stored on our server. Photos and text sent to Anthropic are not used to train AI models and are normally deleted automatically within 30 days (except where a violation of its usage policy is suspected or the law requires them to be kept). Using the service requires logging in, and analysis requests are processed as tied to your logged-in account.",
       },
       {
         heading: 'Account Information',
@@ -139,11 +139,11 @@ const CONTENT: Record<
   },
   vi: {
     title: 'Chính Sách Bảo Mật',
-    updated: 'Cập nhật lần cuối: Tháng 10 năm 2026',
+    updated: 'Cập nhật lần cuối: Tháng 12 năm 2026',
     sections: [
       {
         heading: 'Cách Xử Lý Ảnh',
-        body: 'Ảnh bạn chụp hoặc chọn sẽ được gửi đến máy chủ của chúng tôi để phân tích và chuyển trực tiếp đến mô hình AI của Anthropic. Bản thân bức ảnh không được lưu trữ trên máy chủ của chúng tôi, và không có gì còn lại sau khi phân tích hoàn tất. Tuy nhiên, để sử dụng dịch vụ bạn cần đăng nhập, và các yêu cầu phân tích được xử lý gắn liền với tài khoản đã đăng nhập của bạn.',
+        body: 'Ảnh bạn chụp hoặc chọn sẽ được gửi đến máy chủ của chúng tôi để phân tích và chuyển trực tiếp đến mô hình AI của Anthropic. Bản thân bức ảnh không được lưu trữ trên máy chủ của chúng tôi. Ảnh và văn bản gửi đến Anthropic không được dùng để huấn luyện AI và thường được tự động xóa trong vòng 30 ngày (trừ khi nghi ngờ vi phạm chính sách sử dụng hoặc pháp luật yêu cầu lưu giữ). Để sử dụng dịch vụ bạn cần đăng nhập, và các yêu cầu phân tích được xử lý gắn liền với tài khoản đã đăng nhập của bạn.',
       },
       {
         heading: 'Thông Tin Tài Khoản',
@@ -181,11 +181,11 @@ const CONTENT: Record<
   },
   zh: {
     title: '隐私政策',
-    updated: '最后更新:2026年10月',
+    updated: '最后更新:2026年12月',
     sections: [
       {
         heading: '照片处理方式',
-        body: '您拍摄或选择的照片会被发送到我们的服务器进行分析,并直接传递给Anthropic的AI模型。照片本身不会存储在我们的服务器上,分析完成后不会留下任何痕迹。不过,使用本服务需要登录,分析请求会与您登录的账户关联处理。',
+        body: '您拍摄或选择的照片会被发送到我们的服务器进行分析,并直接传递给Anthropic的AI模型。照片本身不会存储在我们的服务器上。发送给Anthropic的照片和文字不会用于训练AI,通常会在30天内自动删除(怀疑违反其使用政策或法律要求保留的情况除外)。使用本服务需要登录,分析请求会与您登录的账户关联处理。',
       },
       {
         heading: '账户信息',
@@ -220,11 +220,11 @@ const CONTENT: Record<
   },
   id: {
     title: 'Kebijakan Privasi',
-    updated: 'Terakhir diperbarui: Oktober 2026',
+    updated: 'Terakhir diperbarui: Desember 2026',
     sections: [
       {
         heading: 'Cara Foto Ditangani',
-        body: 'Foto yang Anda ambil atau pilih dikirim ke server kami untuk dianalisis dan diteruskan langsung ke model AI Anthropic. Foto itu sendiri tidak disimpan di server kami, dan tidak ada yang tersisa setelah analisis selesai. Namun, untuk menggunakan layanan ini Anda harus masuk (login), dan permintaan analisis diproses terkait dengan akun Anda yang sedang login.',
+        body: 'Foto yang Anda ambil atau pilih dikirim ke server kami untuk dianalisis dan diteruskan langsung ke model AI Anthropic. Foto itu sendiri tidak disimpan di server kami. Foto dan teks yang dikirim ke Anthropic tidak digunakan untuk melatih AI dan biasanya dihapus otomatis dalam 30 hari (kecuali jika diduga melanggar kebijakan penggunaan atau hukum mewajibkan penyimpanannya). Untuk menggunakan layanan ini Anda harus masuk (login), dan permintaan analisis diproses terkait dengan akun Anda yang sedang login.',
       },
       {
         heading: 'Informasi Akun',
@@ -262,11 +262,11 @@ const CONTENT: Record<
   },
   tl: {
     title: 'Patakaran sa Privacy',
-    updated: 'Huling na-update: Oktubre 2026',
+    updated: 'Huling na-update: Disyembre 2026',
     sections: [
       {
         heading: 'Paano Hinahawakan ang mga Larawan',
-        body: 'Ang mga larawang kinuha o pinili mo ay ipinapadala sa aming server para sa pagsusuri at direktang ipinapasa sa AI model ng Anthropic. Ang mismong larawan ay hindi nakaimbak sa aming server, at walang naiiwan kapag tapos na ang pagsusuri. Gayunpaman, kailangan mong mag-log in upang magamit ang serbisyo, at ang mga hiling sa pagsusuri ay pinoproseso na naka-ugnay sa iyong naka-log in na account.',
+        body: 'Ang mga larawang kinuha o pinili mo ay ipinapadala sa aming server para sa pagsusuri at direktang ipinapasa sa AI model ng Anthropic. Ang mismong larawan ay hindi nakaimbak sa aming server. Ang mga larawan at tekstong ipinapadala sa Anthropic ay hindi ginagamit sa pagsasanay ng AI at karaniwang awtomatikong binubura sa loob ng 30 araw (maliban kung may hinihinalang paglabag sa patakaran sa paggamit o kung hinihingi ng batas na itago ang mga ito). Kailangan mong mag-log in upang magamit ang serbisyo, at ang mga hiling sa pagsusuri ay pinoproseso na naka-ugnay sa iyong naka-log in na account.',
       },
       {
         heading: 'Impormasyon ng Account',
@@ -304,11 +304,11 @@ const CONTENT: Record<
   },
   th: {
     title: 'นโยบายความเป็นส่วนตัว',
-    updated: 'อัปเดตล่าสุด: ตุลาคม 2026',
+    updated: 'อัปเดตล่าสุด: ธันวาคม 2026',
     sections: [
       {
         heading: 'วิธีจัดการรูปภาพ',
-        body: 'รูปภาพที่คุณถ่ายหรือเลือกจะถูกส่งไปยังเซิร์ฟเวอร์ของเราเพื่อวิเคราะห์และส่งต่อไปยังโมเดล AI ของ Anthropic โดยตรง ตัวรูปภาพเองจะไม่ถูกจัดเก็บบนเซิร์ฟเวอร์ของเรา และจะไม่มีสิ่งใดหลงเหลืออยู่หลังจากวิเคราะห์เสร็จสิ้น อย่างไรก็ตาม การใช้บริการนี้จำเป็นต้องเข้าสู่ระบบ และคำขอวิเคราะห์จะถูกประมวลผลโดยเชื่อมโยงกับบัญชีที่คุณเข้าสู่ระบบอยู่',
+        body: 'รูปภาพที่คุณถ่ายหรือเลือกจะถูกส่งไปยังเซิร์ฟเวอร์ของเราเพื่อวิเคราะห์และส่งต่อไปยังโมเดล AI ของ Anthropic โดยตรง ตัวรูปภาพเองจะไม่ถูกจัดเก็บบนเซิร์ฟเวอร์ของเรา รูปภาพและข้อความที่ส่งไปยัง Anthropic จะไม่ถูกนำไปใช้ฝึก AI และโดยปกติจะถูกลบโดยอัตโนมัติภายใน 30 วัน (ยกเว้นกรณีที่สงสัยว่าละเมิดนโยบายการใช้งาน หรือกฎหมายกำหนดให้เก็บไว้) ทั้งนี้ การใช้บริการนี้จำเป็นต้องเข้าสู่ระบบ และคำขอวิเคราะห์จะถูกประมวลผลโดยเชื่อมโยงกับบัญชีที่คุณเข้าสู่ระบบอยู่',
       },
       {
         heading: 'ข้อมูลบัญชี',
@@ -346,11 +346,11 @@ const CONTENT: Record<
   },
   my: {
     title: 'ကိုယ်ရေးအချက်အလက် မူဝါဒ',
-    updated: 'နောက်ဆုံးမွမ်းမံသည့်ရက်: ၂၀၂၆ ခုနှစ် အောက်တိုဘာလ',
+    updated: 'နောက်ဆုံးမွမ်းမံသည့်ရက်: ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာလ',
     sections: [
       {
         heading: 'ဓာတ်ပုံများကို ကိုင်တွယ်ပုံ',
-        body: 'သင်ရိုက်ကူး သို့မဟုတ် ရွေးချယ်သော ဓာတ်ပုံများကို ခွဲခြမ်းစိတ်ဖြာရန် ကျွန်ုပ်တို့၏ ဆာဗာသို့ ပေးပို့ပြီး Anthropic ၏ AI မော်ဒယ်သို့ တိုက်ရိုက် ပေးပို့ပါသည်။ ဓာတ်ပုံကိုယ်တိုင်ကို ကျွန်ုပ်တို့ ဆာဗာတွင် သိမ်းဆည်းမထားပါ၊ ခွဲခြမ်းစိတ်ဖြာမှု ပြီးဆုံးပါက မည်သည့်အရာမျှ မကျန်ရှိတော့ပါ။ သို့သော် ဝန်ဆောင်မှုကို အသုံးပြုရန် လော့ဂ်အင် ဝင်ရန် လိုအပ်ပြီး၊ ခွဲခြမ်းစိတ်ဖြာမှု တောင်းဆိုချက်များကို သင့်လော့ဂ်အင်ဝင်ထားသော အကောင့်နှင့် ချိတ်ဆက်၍ လုပ်ဆောင်ပါသည်။',
+        body: 'သင်ရိုက်ကူး သို့မဟုတ် ရွေးချယ်သော ဓာတ်ပုံများကို ခွဲခြမ်းစိတ်ဖြာရန် ကျွန်ုပ်တို့၏ ဆာဗာသို့ ပေးပို့ပြီး Anthropic ၏ AI မော်ဒယ်သို့ တိုက်ရိုက် ပေးပို့ပါသည်။ ဓာတ်ပုံကိုယ်တိုင်ကို ကျွန်ုပ်တို့ ဆာဗာတွင် သိမ်းဆည်းမထားပါ။ Anthropic သို့ ပို့သော ဓာတ်ပုံနှင့် စာသားများကို AI လေ့ကျင့်ရန် အသုံးမပြုပါ၊ ပုံမှန်အားဖြင့် ရက် ၃၀ အတွင်း အလိုအလျောက် ဖျက်ပါသည် (အသုံးပြုမှု မူဝါဒ ချိုးဖောက်သည်ဟု သံသယရှိသည့်အခါ သို့မဟုတ် ဥပဒေအရ သိမ်းဆည်းရန် လိုအပ်သည့်အခါမှလွဲ၍)။ ဝန်ဆောင်မှုကို အသုံးပြုရန် လော့ဂ်အင် ဝင်ရန် လိုအပ်ပြီး၊ ခွဲခြမ်းစိတ်ဖြာမှု တောင်းဆိုချက်များကို သင့်လော့ဂ်အင်ဝင်ထားသော အကောင့်နှင့် ချိတ်ဆက်၍ လုပ်ဆောင်ပါသည်။',
       },
       {
         heading: 'အကောင့် အချက်အလက်',
@@ -388,11 +388,11 @@ const CONTENT: Record<
   },
   ne: {
     title: 'गोपनीयता नीति',
-    updated: 'अन्तिम अद्यावधिक: अक्टोबर २०२६',
+    updated: 'अन्तिम अद्यावधिक: डिसेम्बर २०२६',
     sections: [
       {
         heading: 'फोटोहरू कसरी ह्यान्डल गरिन्छ',
-        body: 'तपाईंले खिच्नु भएको वा छान्नु भएको फोटोहरू विश्लेषणको लागि हाम्रो सर्भरमा पठाइन्छ र सीधै Anthropic को AI मोडेलमा पास गरिन्छ। फोटो आफैं हाम्रो सर्भरमा भण्डारण गरिँदैन, र विश्लेषण पूरा भएपछि केही पनि बाँकी रहँदैन। तथापि, सेवा प्रयोग गर्न लगइन आवश्यक छ, र विश्लेषण अनुरोधहरू तपाईंको लगइन गरिएको खातासँग जोडिएर प्रशोधन गरिन्छ।',
+        body: 'तपाईंले खिच्नु भएको वा छान्नु भएको फोटोहरू विश्लेषणको लागि हाम्रो सर्भरमा पठाइन्छ र सीधै Anthropic को AI मोडेलमा पास गरिन्छ। फोटो आफैं हाम्रो सर्भरमा भण्डारण गरिँदैन। Anthropic मा पठाइएका फोटो र पाठ AI लाई तालिम दिन प्रयोग गरिँदैन र सामान्यतया ३० दिनभित्र स्वतः मेटाइन्छ (प्रयोग नीति उल्लङ्घनको शङ्का भएमा वा कानुनअनुसार राख्नुपर्ने भएमा बाहेक)। सेवा प्रयोग गर्न लगइन आवश्यक छ, र विश्लेषण अनुरोधहरू तपाईंको लगइन गरिएको खातासँग जोडिएर प्रशोधन गरिन्छ।',
       },
       {
         heading: 'खाता जानकारी',
@@ -430,11 +430,11 @@ const CONTENT: Record<
   },
   pt: {
     title: 'Política de Privacidade',
-    updated: 'Última atualização: outubro de 2026',
+    updated: 'Última atualização: dezembro de 2026',
     sections: [
       {
         heading: 'Como as Fotos São Tratadas',
-        body: 'As fotos que você tira ou escolhe são enviadas ao nosso servidor para análise e repassadas diretamente ao modelo de IA da Anthropic. A própria foto não é armazenada em nosso servidor, e nada permanece após a conclusão da análise. No entanto, usar o serviço requer login, e as solicitações de análise são processadas vinculadas à sua conta conectada.',
+        body: 'As fotos que você tira ou escolhe são enviadas ao nosso servidor para análise e repassadas diretamente ao modelo de IA da Anthropic. A própria foto não é armazenada em nosso servidor. As fotos e os textos enviados à Anthropic não são usados para treinar IA e normalmente são excluídos automaticamente em até 30 dias (exceto quando há suspeita de violação da política de uso ou quando a lei exige que sejam guardados). Usar o serviço requer login, e as solicitações de análise são processadas vinculadas à sua conta conectada.',
       },
       {
         heading: 'Informações da Conta',

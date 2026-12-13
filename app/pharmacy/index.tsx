@@ -156,7 +156,7 @@ export default function PharmacyHomeScreen() {
         </>
       )}
 
-      {plan === 'A' && <Text style={ph.small}>窓口照合の画像と読み取り結果は保存しません。在庫CSVはこのブラウザの中だけで使います。</Text>}
+      {plan === 'A' && <Text style={ph.small}>窓口照合の画像と読み取り結果は、当方のサーバーには保存しません。在庫CSVはこのブラウザの中だけで使います。</Text>}
     </ScrollView>
   );
 }
