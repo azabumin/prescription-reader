@@ -147,6 +147,9 @@ export default function WalkinCheckScreen() {
       <View style={ph.card} {...webData({ noprint: 'true' })}>
         <Text style={ph.h2}>1. 処方箋の画像</Text>
         <Text style={ph.small}>タブレットで撮影するか、スキャナで取り込んだ画像（JPEG・PNG）を選んでください。2枚まで（2ページの処方箋など）。</Text>
+        <Text style={ph.small}>
+          患者さんのお名前・生年月日・保険者番号などの欄は、紙や付せんで隠してから撮影・スキャンしてもかまいません。薬の読み取りには使いません。処方欄は隠さないでください。
+        </Text>
         <View style={ph.row}>
           {photos.map((p, i) => (
             <View key={p.uri} style={{ gap: 4, alignItems: 'center' }}>
