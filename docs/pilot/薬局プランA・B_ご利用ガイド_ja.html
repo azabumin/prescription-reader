@@ -12,7 +12,7 @@
      デモ動画の冒頭に「プランを選ぶ」の場面を追加（約2分）。プランAの場面は 2026-11-06 に撮り直し（処方箋ごとの「患者さんの了承」のチェック入り）。
      B・ABの場面は 2026-11-02 の録画のまま（受付画面の右上に「プランを変更」が出る前の画面）。
      PDF は同じフォルダの 薬局プランA・B_ご利用ガイド_ja.pdf（Chrome で A4 印刷）。
-     デモ動画は 薬局プランA・B_デモ動画_ja.mp4（同じ架空データでローカル環境を操作して録画、字幕は日本語、音声なし）。 -->
+     デモ動画は 2026-12-14 に全場面を撮り直し。薬局プランA・B_デモ動画_ja.mp4（同じ架空データでローカル環境を操作して録画、字幕は日本語、音声なし）。 -->
 <style>
   @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
   * { box-sizing: border-box; }
@@ -110,7 +110,7 @@
   <li>プランB・ABからプランAに変えるときは、まだ完了していない受付を先に「完了」にしてください（プランAには受信箱がないため）。</li>
   <li>プランB・ABを選んだ場合は、受付画面の「窓口用のQRチラシを印刷」から、この薬局専用のQRコードが入った窓口用のチラシ（A4）を印刷できます。</li>
 </ul>
-<img class="shot" src="img/plan_choose_1203.png" style="width:118mm; margin:3mm auto 1mm">
+<img class="shot" src="img/plan_choose_1213.png" style="width:118mm; margin:3mm auto 1mm">
 <p class="note" style="text-align:center">初めてログインしたときの画面（架空の薬局「さくら薬局（デモ）」）。「プランを変更」から開くと、見出しが「プランの変更」になり、今のプランに「現在のプラン」と表示されます。</p>
 
 <div class="page-break"></div>
@@ -119,7 +119,7 @@
 
 <div class="step"><div class="num">1</div><div class="body">
   <div class="t">「窓口の処方箋を照合する」を押す</div>
-  <img class="shot" src="img/plan_a_home_1203.png" style="width:105mm">
+  <img class="shot" src="img/plan_a_home_1213.png" style="width:95mm">
 </div></div>
 
 <div class="side">
@@ -130,7 +130,7 @@
       <p class="note" style="margin-top:1mm">PDFのファイルは選べません。スキャナの保存形式をJPEGかPNGにしてください。明るい場所で、処方箋の全体がまっすぐ写るように撮ると、読み取りやすくなります。</p>
     </div></div>
   </div>
-  <img class="shot" src="img/plan_a_photo.png" style="width:70mm">
+  <img class="shot" src="img/plan_a_photo_1213.png" style="width:46mm">
 </div>
 
 <div class="side">
@@ -141,16 +141,17 @@
       <p class="note" style="margin-top:1mm">その端末で初めて使うときは「上の内容を確認しました」にもチェックを入れます。</p>
     </div></div>
   </div>
-  <img class="shot" src="img/plan_a_read.png" style="width:84mm">
+  <img class="shot" src="img/plan_a_read_1213.png" style="width:74mm">
 </div>
 
 <div class="box warn">
   <div class="lead">処方箋の画像の取り扱い</div>
   画面には次のように表示しています。
-  <span class="quote">画像は薬の読み取りにだけ使い、保存しません（米国のAIサービスに送信します）。読み取り結果は参考です。必ず処方箋の原本で確認してください。</span>
+  <span class="quote">画像は、薬の読み取りのためだけに米国のAIサービス（Anthropic社）に送ります。当方のサーバーには、画像も読み取り結果も保存しません。Anthropic社に送られた内容は、AIの学習には使われず、通常30日以内に自動で削除されます。読み取り結果は参考です。必ず処方箋の原本で確認してください。</span>
   <ul style="margin-bottom:0">
     <li>「読み取る」を押すと、処方箋の画像を、薬の読み取りのために<b>米国のAIサービス（Anthropic社）</b>に送信します。</li>
     <li>処方箋ヘルパーのサーバーには、<b>画像も読み取り結果も保存しません</b>。残るのは利用回数の集計（日時と、読み取った薬の数。個人を特定できる情報は含みません）だけです。</li>
+    <li>AIに送った内容が、<b>AIの学習に使われることはありません</b>（Anthropic社の商用利用規約で定められています）。Anthropic社に送られた内容は、通常30日以内に自動で削除されます（利用規定への違反が疑われる場合や、法令で必要な場合を除きます）。</li>
     <li>窓口の処方箋の画像は、患者さんのスマートフォンではなく、薬局の端末からAIサービスに送信します。</li>
     <li><b>患者さんへ：</b>窓口に掲示「処方箋の確認に、AIを使っています」（運営が用意）を貼り、読み取りの前にひとこと了承を得てください（手順3のチェック）。</li>
   </ul>
@@ -158,8 +159,8 @@
 
 <div class="step" style="break-inside:auto"><div class="num">4</div><div class="body">
   <div class="t">結果を確認する</div>
-  読み取った薬ごとに、次の内容を表示します（画面の例は架空の処方箋です）。
-  <img class="shot" src="img/plan_a_result_1203.png" style="width:100mm">
+  読み取った薬ごとに、次の内容を表示します（画面の例は、手順2の見本とは別の架空の処方箋です）。
+  <img class="shot" src="img/plan_a_result_1203.png" style="width:90mm">
   <table style="margin-top:2mm">
     <tr><td class="k">薬の名前</td><td>AIが読み取った薬の名前（【般】は一般名処方）と、その下に処方箋の記載</td></tr>
     <tr><td class="k">① 処方薬の出荷</td><td>処方された製品の出荷状況（通常出荷・限定出荷・供給停止）。一般名処方のときは製品が決まらないため、表示しません</td></tr>

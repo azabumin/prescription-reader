@@ -64,7 +64,7 @@
 <!-- ───────── 1ページ：概要 ───────── -->
 <div class="sub">薬局の皆様へ</div>
 <h1>処方箋ヘルパー　薬局向けサービスのご紹介</h1>
-<div class="meta">窓口の処方箋チェック（プランA）・外国籍の患者さんの初回問診（プランB）・その両方（プランAB）　／　株式会社Priamos　／　2026年11月</div>
+<div class="meta">窓口の処方箋チェック（プランA）・外国籍の患者さんの初回問診（プランB）・その両方（プランAB）　／　株式会社Priamos　／　2026年12月</div>
 
 <div class="lead">
   受付用のパソコンかタブレットの<b>ブラウザだけ</b>で使えます。レセコンや在庫管理のシステムとはつながず、レセコンのパソコンには何も入れません。<br>
@@ -73,22 +73,22 @@
 
 <h3>こんな場面で</h3>
 <div class="worry">
-  <div><b><span class="tag">A</span>窓口で処方箋を受けたとき</b>処方の薬が在庫にあるか、出荷調整がかかっていないかを、その場でまとめて確かめたい。</div>
+  <div><b><span class="tag">A</span>窓口で処方箋を受けたとき</b>処方薬に出荷調整がかかっていないか、通常出荷の他メーカー品があるかを、その場でまとめて確かめたい。</div>
   <div><b><span class="tag">B</span>外国籍の患者さんが来るとき</b>日本語での初回の問診（アレルギー・服用中の薬など）が難しく、聞き取りに時間がかかる。</div>
-  <div><b><span class="tag">AB</span>その両方</b>来局前に届いた処方箋の薬も、窓口の処方箋も、在庫と照らし合わせたい。</div>
+  <div><b><span class="tag">AB</span>その両方</b>来局前に届いた処方箋の薬も、窓口の処方箋も、出荷状況を確かめたい。</div>
 </div>
 
 <h3>3つのプラン</h3>
 <table>
   <thead><tr><th style="width:27mm"></th><th>プランA<br>窓口の処方箋チェック</th><th>プランB<br>初回問診の受信箱</th><th>プランAB<br>AとBの両方</th></tr></thead>
   <tr><td class="k">できること</td>
-      <td>窓口で受けた処方箋を撮影・取り込むと、AIが薬を読み取り、在庫と出荷状況を照合して表示</td>
+      <td>窓口の処方箋をAIで読み取り、処方薬と他メーカー品の出荷状況を表示（在庫との照合は任意）</td>
       <td>外国籍の患者さんが来局前に送った処方箋の写真と初回問診の答えを、日本語の問診票で受け取り、返信</td>
-      <td>AとBの機能を1つの受付画面で。届いた処方箋も在庫と照合</td></tr>
+      <td>AとBの機能を1つの受付画面で。届いた処方箋の出荷状況も表示</td></tr>
   <tr><td class="k">主な画面</td>
-      <td>「窓口の処方箋を照合する」・在庫CSV</td>
+      <td>「窓口の処方箋を照合する」・在庫CSV（任意）</td>
       <td>受信箱・問診票（日本語）・返信</td>
-      <td>照合ボタン・在庫CSV・受信箱</td></tr>
+      <td>照合ボタン・在庫CSV（任意）・受信箱</td></tr>
   <tr><td class="k">患者さんからの送信</td>
       <td class="no">受け付けません</td>
       <td class="yes">受け付けます（窓口のQRコードから）</td>
@@ -97,8 +97,10 @@
       <td class="yes">窓口の処方箋</td>
       <td class="no">行いません（写真と問診票を表示）</td>
       <td class="yes">窓口の処方箋と、届いた処方箋</td></tr>
-  <tr><td class="k">在庫CSVとの照合</td>
+  <tr><td class="k">出荷状況の表示</td>
       <td class="yes">あり</td><td class="no">なし</td><td class="yes">あり</td></tr>
+  <tr><td class="k">在庫CSVとの照合</td>
+      <td class="yes">あり（任意）</td><td class="no">なし</td><td class="yes">あり（任意）</td></tr>
 </table>
 <p class="note">AIの読み取りと照合の結果は参考情報です。調剤・疑義照会などのご判断は、これまでどおり処方箋の原本で薬剤師の方が行います。</p>
 
@@ -111,7 +113,7 @@
     <div class="step"><div class="txt"><div class="t"><span class="num">2</span>プランを選ぶ</div>初めてログインすると、プランを選ぶ画面（右）が出ます。説明を見て選ぶと、その機能だけが受付画面に表示されます。</div></div>
     <div class="step"><div class="txt"><div class="t"><span class="num">3</span>あとから変える</div>受付画面の右上の「プランを変更」から、いつでも変えられます。使いにくい点は「ご意見を送る」から運営に届きます。</div></div>
   </div>
-  <img class="shot" src="img/plan_choose.png" style="width:88mm">
+  <img class="shot" src="img/plan_choose_1213.png" style="width:88mm">
 </div>
 
 <h3>どのプランも共通</h3>
@@ -119,7 +121,8 @@
   <li>レセコンとは別の、インターネットにつながる受付用のパソコンかタブレットのブラウザで使います（rxhelper.jp/pharmacy）。</li>
   <li>プランは受付画面でいつでも変えられます。パスワードを忘れたときは、ログイン画面からメールで設定し直せます。</li>
   <li>使いにくい点やほしい機能は、受付画面の「ご意見を送る」から運営に届きます。</li>
-  <li>AIは米国のサービス（Anthropic社）を使います。窓口照合の画像は保存しません。患者さんから届いた内容は一時的に保存し、「完了」または7日で削除します。</li>
+  <li>AIは米国のサービス（Anthropic社）を使います。窓口照合の画像と読み取り結果は、当方のサーバーには保存しません。患者さんから届いた内容は当方のサーバーに一時的に保存し、「完了」または7日で削除します。</li>
+  <li>AIに送った内容が、AIの学習に使われることはありません（Anthropic社の商用利用規約で定められています）。Anthropic社に送られた内容は、通常30日以内に自動で削除されます（利用規定への違反が疑われる場合や、法令で必要な場合を除きます）。</li>
 </ul>
 
 
@@ -128,8 +131,8 @@
   <thead><tr><th style="width:52mm"></th><th>プランA</th><th>プランB</th><th>プランAB</th></tr></thead>
   <tr><td class="k">受付用のパソコンかタブレット<br><span style="font-weight:normal">（レセコンとは別・インターネットにつながるもの）</span></td>
       <td class="yes">必要</td><td class="yes">必要</td><td class="yes">必要</td></tr>
-  <tr><td class="k">在庫管理のシステムから書き出した在庫CSV</td>
-      <td class="yes">必要</td><td class="no">いりません</td><td class="yes">必要</td></tr>
+  <tr><td class="k">在庫管理のシステムから書き出した在庫CSV<br><span style="font-weight:normal">（在庫との照合も使う場合だけ）</span></td>
+      <td>任意</td><td class="no">いりません</td><td>任意</td></tr>
   <tr><td class="k">処方箋を取り込む方法<br><span style="font-weight:normal">（タブレットのカメラかスキャナ）</span></td>
       <td class="yes">必要</td><td class="no">いりません</td><td class="yes">必要</td></tr>
   <tr><td class="k">窓口や待合にQRチラシを置く場所</td>
@@ -140,31 +143,32 @@
 <!-- ───────── 2ページ：プランA ───────── -->
 <div class="page-break"></div>
 <h2>プランA　窓口の処方箋チェック</h2>
-<div class="flow"><div>在庫CSVを読み込む<br><small style="font-weight:normal">（最初に1回）</small></div><span>›</span><div>窓口の処方箋を<br>撮影・取り込む</div><span>›</span><div>AIが薬を<br>読み取る</div><span>›</span><div>在庫と出荷状況を<br>まとめて表示</div></div>
+<div class="flow"><div>窓口の処方箋を<br>撮影・取り込む</div><span>›</span><div>患者さんの<br>了承を確認</div><span>›</span><div>AIが薬を<br>読み取る</div><span>›</span><div>処方薬と他メーカー品の<br>出荷状況を表示</div></div>
 
 <div class="step">
-  <img class="shot" src="img/promo_a_home.png" style="width:82mm">
+  <img class="shot" src="img/plan_a_home_1213.png" style="width:76mm">
   <div class="txt"><div class="t"><span class="num">1</span>受付画面</div>
-    「窓口の処方箋を照合する」ボタンと「在庫CSV」が並びます。在庫管理のシステムから書き出したCSVを読み込むと、この端末のブラウザの中に残り、次からはそのまま使えます。CSVはインターネットに送りません。</div>
+    「窓口の処方箋を照合する」を押して始めます。在庫との照合も使う場合だけ、在庫管理のシステムから書き出したCSVを「在庫CSV（任意）」で読み込みます。CSVはこの端末のブラウザの中に残り、インターネットには送りません。</div>
 </div>
 <div class="step">
-  <img class="shot" src="img/promo_a_photo.png" style="width:58mm">
+  <img class="shot" src="img/plan_a_photo_1213.png" style="width:40mm">
   <div class="txt"><div class="t"><span class="num">2</span>処方箋の画像を用意して「読み取る」</div>
     タブレットのカメラで撮影するか、スキャナで取り込んだ画像を選びます（2枚まで）。患者さんにAIで読み取ってよいかひとこと確認し、了承のチェックを入れて「読み取る」を押すと、AIが薬の名前・用量・日数を読み取ります。<br>
-    <span class="note">画像は読み取りのため米国のAIサービス（Anthropic社）に送り、画像も読み取り結果も保存しません。</span></div>
+    <span class="note">画像は、薬の読み取りのためだけに米国のAIサービス（Anthropic社）に送ります。当方のサーバーには、画像も読み取り結果も保存しません。</span></div>
 </div>
 <div class="step">
-  <div class="txt"><div class="t"><span class="num">3</span>処方の内容と在庫（参考）</div>
-    薬ごとに<b>必要量・在庫数</b>と、<b>在庫あり／不足／在庫なし</b>を表示します。あわせて、<b>限定出荷・供給停止などの出荷状況</b>（厚生労働省の公開データ）も表示します。「印刷」で紙に、「次の処方箋へ」で画像と結果を消して次の方へ。</div>
+  <div class="txt"><div class="t"><span class="num">3</span>処方の内容・出荷状況・在庫（参考）</div>
+    薬ごとに、<b>処方薬の出荷状況</b>（通常出荷・限定出荷・供給停止）と、<b>通常出荷の他メーカー品</b>をメーカー名で表示します（厚生労働省の公表データ。内服薬が対象です）。在庫CSVを読み込んでいれば、必要量・在庫数と、在庫あり／不足／在庫なしも表示します。「印刷」で紙に、「次の処方箋へ」で画像と結果を消して次の方へ。<br>
+    <span class="note">下の画面は、在庫CSVを読み込んだときの例です（2の見本とは別の架空の処方箋）。</span></div>
 </div>
-<img class="shot" src="img/promo_a_result.png" style="width:138mm; margin: -1mm 0 3mm 9mm">
+<img class="shot" src="img/plan_a_result_1203.png" style="width:102mm; margin: -1mm 0 3mm 9mm">
 
 <div class="help">
   <div class="lead2">プランAが役立つこと</div>
   <ul>
-    <li>処方箋を受けたその場で、処方の薬の在庫と出荷調整の状況を<b>1つの画面でまとめて</b>確かめられます。</li>
-    <li>不足や出荷調整がわかれば、お待ちいただく時間や、ほかの薬局・後日のお渡しのご案内を早めに考えられます。</li>
-    <li>レセコンとつながず、受付の端末のブラウザだけで始められます。画像は保存しません。</li>
+    <li>処方箋を受けたその場で、処方薬の出荷状況と通常出荷の他メーカー品を、<b>1つの画面でまとめて</b>確かめられます。</li>
+    <li>出荷調整がわかれば、他メーカー品の手配や、後日のお渡しのご案内などを早めに考えられます。</li>
+    <li>レセコンとつながず、受付の端末のブラウザだけで始められます。在庫CSVがなくても使えます。</li>
   </ul>
 </div>
 
@@ -229,19 +233,19 @@
 <h2>プランAB　AとBの両方</h2>
 <div class="two" style="margin-bottom:3mm">
   <div>
-    <img class="shot" src="img/promo_ab_home.png" style="width:86mm">
-    <figcaption><b>受付画面</b>：窓口照合のボタン・在庫CSV・受信箱が1つの画面に並びます。</figcaption>
+    <img class="shot" src="img/plan_ab_home_1203.png" style="width:86mm">
+    <figcaption><b>受付画面</b>：窓口照合のボタン・在庫CSV（任意）・受信箱が1つの画面に並びます。</figcaption>
   </div>
   <div>
-    <img class="shot" src="img/promo_ab_drugs.png" style="width:78mm">
-    <figcaption><b>届いた処方箋の「処方の内容と在庫（参考）」</b>：患者さんから届いた処方箋も、AIが薬を読み取り、在庫CSVと照合します。</figcaption>
+    <img class="shot" src="img/plan_ab_drugs_1203.png" style="width:78mm">
+    <figcaption><b>届いた処方箋の「処方の内容・出荷状況・在庫（参考）」</b>：患者さんから届いた処方箋も、AIが薬を読み取り、出荷状況を表示します（在庫CSVを読み込んでいれば、在庫とも照合します）。</figcaption>
   </div>
 </div>
 <div class="help">
   <div class="lead2">プランABが役立つこと</div>
   <ul>
-    <li>来局前に届いた処方箋の薬が足りないとわかれば、<b>患者さんが来る前に</b>準備や、「一部は明日以降のお渡しになります」などのご連絡ができます。</li>
-    <li>窓口で受けた処方箋も、来局前に届いた処方箋も、同じ在庫CSVで照合できます。</li>
+    <li>来局前に届いた処方箋の薬に出荷調整や不足があるとわかれば、<b>患者さんが来る前に</b>準備や、「一部は明日以降のお渡しになります」などのご連絡ができます。</li>
+    <li>窓口で受けた処方箋も、来局前に届いた処方箋も、同じ受付画面で確かめられます。</li>
   </ul>
 </div>
 
