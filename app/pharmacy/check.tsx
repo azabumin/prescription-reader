@@ -148,6 +148,9 @@ export default function WalkinCheckScreen() {
         <Text style={ph.h2}>1. 処方箋の画像</Text>
         <Text style={ph.small}>タブレットで撮影するか、スキャナで取り込んだ画像（JPEG・PNG）を選んでください。2枚まで（2ページの処方箋など）。</Text>
         <Text style={ph.small}>
+          窓口で処方箋（原本）を受け取ったあとの確認に使います。患者さんからの事前の送信（プランB）とは別の機能です。
+        </Text>
+        <Text style={ph.small}>
           患者さんのお名前・生年月日・保険者番号などの欄は、紙や付せんで隠してから撮影・スキャンしてもかまいません。薬の読み取りには使いません。処方欄は隠さないでください。
         </Text>
         <View style={ph.row}>
